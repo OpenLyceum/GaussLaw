@@ -35,7 +35,7 @@
     "tiltAxis": "Inclinaison (degrés)",
     "record": "Noter",
     "clear": "Effacer",
-    "goalHeading": "Incline le morceau pour obtenir :",
+    "goalHeading": "Inclinez le morceau pour obtenir :",
     "goalHalf": "la moitié du flux maximal",
     "goalZero": "un flux nul",
     "goalMostNegative": "le flux le plus négatif",
@@ -69,7 +69,7 @@
     "explainOutside": "La charge est dehors. Chaque ligne de champ qui entre dans le cube en ressort : la somme des faces est nulle.",
     "explainInsidePattern": "La charge est dedans. La somme des faces vaut {{flux}} N·m²/C, sa charge divisée par ε₀, où qu’elle soit.",
     "explainNoCharge": "Sans charge, il n’y a pas de champ, donc pas de flux.",
-    "onWall": "La charge ponctuelle est sur une paroi, où son flux n’est pas défini. Place-la dedans ou dehors."
+    "onWall": "La charge ponctuelle est sur une paroi, où son flux n’est pas défini. Placez-la dedans ou dehors."
   },
   "deform": {
     "viewTitle": "Surface vue du dessus",
@@ -89,7 +89,7 @@
     "incorrect": "Pas tout à fait.",
     "explainSamePattern": "La charge nette intérieure est toujours de {{now}} nC : le total est le même, quelle que soit la forme.",
     "explainChangePattern": "La charge nette intérieure est passée de {{before}} nC à {{now}} nC, et le total la suit.",
-    "onSurfacePattern": "La charge {{names}} est sur la surface, où son flux n’est pas défini. Déplace-la ou change la forme."
+    "onSurfacePattern": "La charge {{names}} est sur la surface, où son flux n’est pas défini. Déplacez-la ou changez la forme."
   },
   "mysteryCharges": {
     "case": "Cas",
@@ -105,15 +105,14 @@
     "onlyA": "Dans A seulement",
     "both": "Dans les deux",
     "onlyB": "Dans B seulement",
-    "noReadings": "Prends d’abord au moins une mesure.",
-    "mismatchPattern": "Tes charges placent {{answer}} nC dans {{surface}}, mais son flux indique {{reading}} nC.",
-    "ambiguousPattern": "Tes charges respectent toutes les mesures. {{onlyA}}, {{both}} et {{onlyB}} nC aussi. Quelle mesure les départagerait ?",
+    "noReadings": "Prenez d’abord au moins une mesure.",
+    "mismatchPattern": "Vos charges placent {{answer}} nC dans {{surface}}, mais son flux indique {{reading}} nC.",
+    "ambiguousPattern": "Vos charges respectent toutes les mesures. {{onlyA}}, {{both}} et {{onlyB}} nC aussi. Quelle mesure les départagerait ?",
     "solved": "Résolu : aucune autre charge nette ne convient. Les vraies charges sont affichées. Les mesures ne pouvaient pas dire où elles sont, quelles paires s’annulent, ni ce qu’il y a dehors."
   },
   "a11y": {
     "common": {
-      "moveCharge": "Déplacer une charge",
-      "chargeHelp": "Déplace avec les flèches. Maintiens Maj pour de plus petits pas.",
+      "chargeHelp": "Déplacez avec les flèches. Maintenez Maj pour de plus petits pas.",
       "alwaysShowTotalHelp": "Affiche le total avant la vérification d’une prédiction.",
       "resetAllHelp": "Remet cet écran dans son état de départ.",
       "resetAll": "Écran réinitialisé.",
@@ -124,7 +123,7 @@
       "screenSummary": {
         "playArea": "La zone de jeu montre un morceau carré dans un champ électrique uniforme dirigé vers la droite, vu de côté et le long du champ, et un graphique du flux selon l’inclinaison.",
         "controlArea": "La zone de commande règle le champ, le morceau et son inclinaison, note des mesures et compare une inclinaison à un objectif.",
-        "interactionHint": "Change l’inclinaison et prédis où le flux tombe à la moitié."
+        "interactionHint": "Changez l’inclinaison et prédisez où le flux tombe à la moitié."
       },
       "currentDetailsPattern": "Le champ est de {{field}} N/C. Le morceau a une aire de {{area}} m² et est incliné de {{tilt}}° par rapport au champ. Le flux est de {{flux}} N·m²/C. Points notés : {{count}}.",
       "controls": {
@@ -135,7 +134,7 @@
         "showCurveHelp": "Trace le flux calculé pour chaque inclinaison.",
         "recordHelp": "Ajoute l’inclinaison et le flux actuels au graphique.",
         "clearHelp": "Supprime les points notés.",
-        "goalHelp": "Choisis un objectif, règle l’inclinaison, puis vérifie.",
+        "goalHelp": "Choisissez un objectif, réglez l’inclinaison, puis vérifiez.",
         "checkHelp": "Compare l’inclinaison actuelle à l’objectif."
       },
       "responses": {
@@ -148,7 +147,7 @@
       "screenSummary": {
         "playArea": "La zone de jeu montre un cube vu du dessus, une charge mobile et des barres pour le flux sortant de chacune des six faces.",
         "controlArea": "La zone de commande règle la charge et le cube, et vérifie une prédiction sur le flux total.",
-        "interactionHint": "Approche la charge d’une paroi, prédis le flux total, puis vérifie."
+        "interactionHint": "Approchez la charge d’une paroi, prédisez le flux total, puis vérifiez."
       },
       "currentDetailsPattern": "Une charge de {{charge}} nC est {{place}}, à {{x}} m en largeur et {{y}} m vers l’arrière du centre d’un cube d’arête {{size}} m. {{faces}} {{total}}",
       "facesPattern": "Flux sortant des faces, en N·m²/C : gauche {{left}}, droite {{right}}, avant {{front}}, arrière {{back}}, dessous {{bottom}}, dessus {{top}}.",
@@ -161,8 +160,8 @@
         "chargeValueHelp": "Règle la valeur et le signe de la charge.",
         "boxSizeHelp": "Règle l’arête du cube.",
         "showFieldHelp": "Dessine la direction du champ le long des quatre parois latérales.",
-        "questionHelp": "Prédis le signe du total, puis vérifie.",
-        "checkHelp": "Vérifie ta prédiction et affiche le total."
+        "questionHelp": "Prédisez le signe du total, puis vérifiez.",
+        "checkHelp": "Vérifie votre prédiction et affiche le total."
       },
       "responses": {
         "movedPattern": "Charge {{place}}."
@@ -172,7 +171,7 @@
       "screenSummary": {
         "playArea": "La zone de jeu montre une surface fermée vue du dessus, couverte de tuiles planes, avec huit poignées autour et trois charges mobiles.",
         "controlArea": "La zone de commande règle le nombre de tuiles et vérifie une prédiction sur la variation du flux total.",
-        "interactionHint": "Étire la surface sans traverser de charge. Le flux total change-t-il ?"
+        "interactionHint": "Étirez la surface sans traverser de charge. Le flux total change-t-il ?"
       },
       "currentDetailsPattern": "{{places}} Le maillage a {{tiles}} tuiles. {{total}}",
       "placePattern": "La charge {{name}}, {{charge}} nC, est {{place}}.",
@@ -186,8 +185,8 @@
         "handleHelp": "Rapproche ou éloigne la surface de son centre.",
         "meshHelp": "Plus de tuiles suivent mieux la surface.",
         "tilesPattern": "{{count}} tuiles",
-        "questionHelp": "Prédis comment le total se compare à la forme de départ, puis vérifie.",
-        "checkHelp": "Vérifie ta prédiction et affiche le total.",
+        "questionHelp": "Prédisez comment le total se compare à la forme de départ, puis vérifiez.",
+        "checkHelp": "Vérifie votre prédiction et affiche le total.",
         "newStartHelp": "Prend la forme et les charges actuelles comme référence."
       },
       "responses": {
@@ -198,7 +197,7 @@
       "screenSummary": {
         "playArea": "La zone de jeu montre deux sphères qui se chevauchent, A et B, qui cachent des charges électriques, et un fluxmètre pour chaque sphère et pour leur enveloppe.",
         "controlArea": "La zone de commande choisit un cas, puis règle et vérifie la charge nette de chaque région.",
-        "interactionHint": "Mesure une sphère, puis calcule la charge qu’implique son flux."
+        "interactionHint": "Mesurez une sphère, puis calculez la charge qu’implique son flux."
       },
       "currentDetailsPattern": "Cas {{case}}. Sphère A : {{sphereA}}. Sphère B : {{sphereB}}. Enveloppe : {{outerSkin}}. {{charges}}",
       "chargesHidden": "Les charges sont cachées.",
@@ -206,12 +205,12 @@
       "controls": {
         "caseHelp": "Chaque cas cache d’autres charges. Un même numéro donne toujours les mêmes.",
         "meterHelp": "Lit le flux total sortant de cette surface.",
-        "answerHelp": "Règle ta réponse pour la charge nette de cette région.",
-        "checkHelp": "Compare tes charges aux mesures que tu as prises."
+        "answerHelp": "Règle votre réponse pour la charge nette de cette région.",
+        "checkHelp": "Compare vos charges aux mesures que vous avez prises."
       },
       "responses": {
         "readingPattern": "Le flux sortant de {{surface}} est de {{flux}} N·m²/C.",
-        "casePattern": "Cas {{case}}. Mesures effacées."
+        "casePattern": "Cas {{case}}. Aucune mesure pour l’instant."
       }
     }
   },

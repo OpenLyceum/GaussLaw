@@ -86,6 +86,9 @@ export class MysteryChargesModel implements TModel {
   /** Judgment of the submitted answer, or null before checking. */
   public readonly verdictProperty = new Property<MysteryVerdict | null>(null);
 
+  /** True while reset() runs, so that views can tell a reset from a choice of case. */
+  public isResetting = false;
+
   public constructor() {
     this.hiddenChargesProperty = new DerivedProperty([this.caseProperty], createMysteryCase);
     const clearVerdict = () => {
@@ -154,8 +157,10 @@ export class MysteryChargesModel implements TModel {
   }
 
   public reset(): void {
+    this.isResetting = true;
     this.caseProperty.reset();
     this.startCase();
+    this.isResetting = false;
   }
 
   public dispose(): void {

@@ -112,7 +112,6 @@
   },
   "a11y": {
     "common": {
-      "moveCharge": "Move a charge",
       "chargeHelp": "Move with the arrow keys. Hold Shift for smaller steps.",
       "alwaysShowTotalHelp": "Shows the total before you check a prediction.",
       "resetAllHelp": "Returns this screen to its starting state.",
@@ -211,7 +210,7 @@
       },
       "responses": {
         "readingPattern": "The flux out of {{surface}} is {{flux}} N·m²/C.",
-        "casePattern": "Case {{case}}. Readings cleared."
+        "casePattern": "Case {{case}}. No readings yet."
       }
     }
   },

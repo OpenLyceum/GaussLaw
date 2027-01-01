@@ -84,7 +84,7 @@ export function createTotalProperty(model: DeformModel): TReadOnlyProperty<strin
     (isShown, sum, exact, pattern, hidden, notDefined) =>
       isShown
         ? StringUtils.fillIn(pattern, {
-            sum: formatSigned(sum, 1),
+            sum: exact === null ? notDefined : formatSigned(sum, 1),
             exact: exact === null ? notDefined : formatSigned(exact, 1),
           })
         : hidden,

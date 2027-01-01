@@ -24,8 +24,8 @@ Charges are in nanocoulombs. One nanocoulomb divided by ε₀ is 113 N·m²/C.
 | Tilt θ between the field and the normal | 0° to 180° | 0° |
 
 The flux is Φ = E A cos θ. The area the field sees is A |cos θ|. Past 90° the field crosses against the normal and the
-flux is negative. A goal counts as met when cos θ is within 0.01 of it, so only 60° gives half and only 90° gives
-zero. Any tilt from 172° up counts as the most negative flux, because cos θ hardly changes there.
+flux is negative. The tilt changes in whole degrees, and each goal is met by one tilt: 60° for half the greatest
+flux, 90° for zero, and 180° for the most negative.
 
 ## Closed Surface
 

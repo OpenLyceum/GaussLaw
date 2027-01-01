@@ -4,8 +4,9 @@
  * The case number and the student's net charge for each region.
  */
 
-import type { TReadOnlyProperty } from "scenerystack/axon";
+import { PatternStringProperty, type TReadOnlyProperty } from "scenerystack/axon";
 import type { Node } from "scenerystack/scenery";
+import { Utterance } from "scenerystack/utterance-queue";
 import { GaussLawPanel } from "../../common/GaussLawPanel.js";
 import { createPushButton } from "../../common/view/createPushButton.js";
 import { createHeading, createNumberControl, panelColumn } from "../../common/view/panelControls.js";
@@ -30,6 +31,17 @@ export class MysteryChargesControlPanel extends GaussLawPanel {
       delta: 1,
       decimalPlaces: 0,
       helpText: a11y.controls.caseHelpStringProperty,
+    });
+    // One utterance, so dragging the slider through many cases speaks only the last one.
+    const caseUtterance = new Utterance({
+      alert: new PatternStringProperty(a11y.responses.casePatternStringProperty, { case: model.caseProperty }),
+      alertStableDelay: 400,
+    });
+    model.caseProperty.lazyLink(() => {
+      // Reset All has its own announcement.
+      if (!model.isResetting) {
+        caseControl.addAccessibleContextResponse(caseUtterance);
+      }
     });
     const titles = {
       onlyA: strings.onlyAStringProperty,

@@ -112,7 +112,6 @@
   },
   "a11y": {
     "common": {
-      "moveCharge": "Mover una carga",
       "chargeHelp": "Mueve con las flechas. Mantén Mayús para pasos más pequeños.",
       "alwaysShowTotalHelp": "Muestra el total antes de comprobar una predicción.",
       "resetAllHelp": "Devuelve esta pantalla a su estado inicial.",
@@ -211,7 +210,7 @@
       },
       "responses": {
         "readingPattern": "El flujo que sale de {{surface}} es {{flux}} N·m²/C.",
-        "casePattern": "Caso {{case}}. Lecturas borradas."
+        "casePattern": "Caso {{case}}. Aún no hay lecturas."
       }
     }
   },

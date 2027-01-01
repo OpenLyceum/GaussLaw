@@ -50,8 +50,6 @@ export const PATCH_SIDE_DEFAULT = 1;
 /** Angle between the field and the patch's normal (degrees). */
 export const TILT_RANGE = new Range(0, 180);
 export const TILT_DEFAULT = 0;
-/** How far cos θ may be from the goal and still count. */
-export const GOAL_TOLERANCE = 0.01;
 /** Most measurements kept on the graph. */
 export const MEASUREMENTS_CAPACITY = 20;
 

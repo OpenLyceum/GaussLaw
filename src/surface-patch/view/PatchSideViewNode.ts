@@ -19,6 +19,17 @@ import type { SurfacePatchModel } from "../model/SurfacePatchModel.js";
 const FIELD_PER_LINE = 10;
 const NORMAL_LENGTH = 88;
 const ARROWHEAD = 7;
+/** Least distance from the normal's tip to the middle of its label. */
+const LABEL_GAP = 14;
+
+/** Keeps the field lines from striking through a label. */
+function createLabelBackground(label: Node): Rectangle {
+  const background = new Rectangle(0, 0, 0, 0, { fill: GaussLawColors.windowBackgroundColorProperty });
+  label.boundsProperty.link((bounds) => {
+    background.setRectBounds(bounds.dilated(2));
+  });
+  return background;
+}
 
 export class PatchSideViewNode extends Node {
   /** @param scale - pixels per meter */
@@ -33,13 +44,6 @@ export class PatchSideViewNode extends Node {
       fill: GaussLawColors.textColorProperty,
       left: 8,
       top: 6,
-    });
-    // Keeps the field lines from striking through the label.
-    const fieldLabelBackground = new Rectangle(fieldLabel.bounds.dilated(3), {
-      fill: GaussLawColors.windowBackgroundColorProperty,
-    });
-    fieldLabel.boundsProperty.link((bounds) => {
-      fieldLabelBackground.setRectBounds(bounds.dilated(3));
     });
     const projection = new Path(null, {
       stroke: GaussLawColors.accentColorProperty,
@@ -64,15 +68,16 @@ export class PatchSideViewNode extends Node {
       fill: GaussLawColors.measurementColorProperty,
       maxWidth: 80,
     });
+    const labelBackgrounds = [fieldLabel, normalLabel].map(createLabelBackground);
     this.children = [
       new Rectangle(0, 0, width, height, { fill: GaussLawColors.windowBackgroundColorProperty }),
       fieldLines,
-      fieldLabelBackground,
-      fieldLabel,
       projection,
       projectedHeight,
       patch,
       normalArrow,
+      ...labelBackgrounds,
+      fieldLabel,
       normalLabel,
       new Rectangle(0, 0, width, height, { stroke: GaussLawColors.graphAxisColorProperty }),
     ];
@@ -115,7 +120,9 @@ export class PatchSideViewNode extends Node {
         const [start, end] = [center.minus(along), center.plus(along)];
         patch.shape = Shape.lineSegment(start, end);
         normalArrow.rotation = -angle;
-        normalLabel.center = center.plus(normal.timesScalar(NORMAL_LENGTH + 14)).plusXY(0, -14);
+        // Beyond the tip, and farther out the more sideways the arrow points, so the two never touch.
+        const clearance = LABEL_GAP + (Math.abs(normal.x) * normalLabel.width) / 2;
+        normalLabel.center = center.plus(normal.timesScalar(NORMAL_LENGTH + clearance));
         const edge = width - 12;
         projection.shape = new Shape().moveToPoint(start).lineTo(edge, start.y).moveToPoint(end).lineTo(edge, end.y);
         projectedHeight.shape = Shape.lineSegment(edge, start.y, edge, end.y);

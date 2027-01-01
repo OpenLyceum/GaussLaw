@@ -20,7 +20,7 @@ describe("SurfacePatchModel", () => {
     expect(model.fluxProperty.value).toBeCloseTo(-20, 10);
   });
 
-  it("accepts only 60° for half and 90° for zero", () => {
+  it("accepts exactly one tilt for each goal", () => {
     const accepted = (goal: FluxGoal) => {
       model.goalProperty.value = goal;
       const tilts: number[] = [];
@@ -34,8 +34,7 @@ describe("SurfacePatchModel", () => {
     };
     expect(accepted("half")).toEqual([60]);
     expect(accepted("zero")).toEqual([90]);
-    expect(accepted("mostNegative")[0]).toBe(172);
-    expect(accepted("mostNegative").at(-1)).toBe(180);
+    expect(accepted("mostNegative")).toEqual([180]);
   });
 
   it("withdraws the submission when the tilt or goal changes, but not the field", () => {

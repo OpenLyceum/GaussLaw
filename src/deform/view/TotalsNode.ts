@@ -65,7 +65,12 @@ export class TotalsNode extends VBox {
       align: "left",
       spacing: 16,
       children: [
-        createReadout(strings.tileSumStringProperty, model.tileSumProperty),
+        createReadout(
+          strings.tileSumStringProperty,
+          new DerivedProperty([model.tileSumProperty, model.gaussFluxProperty], (sum, exact) =>
+            exact === null ? null : sum,
+          ),
+        ),
         createReadout(strings.chargeInsideStringProperty, model.gaussFluxProperty),
         createReadout(
           strings.differenceStringProperty,

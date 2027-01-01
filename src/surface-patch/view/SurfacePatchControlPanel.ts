@@ -86,7 +86,7 @@ export class SurfacePatchControlPanel extends GaussLawPanel {
     });
     const verdictText = createVerdictText(
       verdictProperty,
-      new DerivedProperty([model.goalProperty, model.cosineProperty], () => model.isGoalMet),
+      new DerivedProperty([model.goalProperty, model.tiltProperty], () => model.isGoalMet),
     );
 
     super(

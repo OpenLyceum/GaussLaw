@@ -10,7 +10,6 @@ import type { TModel } from "scenerystack/joist";
 import {
   FIELD_DEFAULT,
   FIELD_RANGE,
-  GOAL_TOLERANCE,
   MEASUREMENTS_CAPACITY,
   PATCH_SIDE_DEFAULT,
   PATCH_SIDE_RANGE,
@@ -18,10 +17,10 @@ import {
   TILT_RANGE,
 } from "../../GaussLawConstants.js";
 
-/** Flux to aim for, as a fraction of the greatest flux. */
-const GOAL_FRACTIONS = { half: 0.5, zero: 0, mostNegative: -1 } as const;
+/** The tilt (whole degrees) that meets each goal. */
+const GOAL_TILTS = { half: 60, zero: 90, mostNegative: 180 } as const;
 
-export type FluxGoal = keyof typeof GOAL_FRACTIONS;
+export type FluxGoal = keyof typeof GOAL_TILTS;
 export const FLUX_GOALS: readonly FluxGoal[] = ["half", "zero", "mostNegative"];
 
 /** One recorded point: tilt (degrees) and flux (N·m²/C). */
@@ -70,7 +69,7 @@ export class SurfacePatchModel implements TModel {
   }
 
   public get isGoalMet(): boolean {
-    return Math.abs(this.cosineProperty.value - GOAL_FRACTIONS[this.goalProperty.value]) <= GOAL_TOLERANCE;
+    return this.tiltProperty.value === GOAL_TILTS[this.goalProperty.value];
   }
 
   /** Adds the present tilt and flux to the graph, dropping the oldest point when full. */
