@@ -1,6 +1,6 @@
-# Credits — SceneryStackTemplate
+# Credits — Gauss's Law
 
-Reusable SceneryStack simulation template (one or N screens) with Vite, TypeScript, Biome, PWA support, and i18n scaffolding.
+An original OpenLyceum simulation of electric flux through flat, closed, and reshaped surfaces.
 
 ## License
 

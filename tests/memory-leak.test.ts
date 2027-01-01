@@ -9,11 +9,17 @@
  * tests below using forceGC().
  */
 
-// seed:leak-imports:start
-import { TimeModel } from "../src/common/TimeModel.js";
-// seed:leak-imports:end
+import { ClosedSurfaceModel } from "../src/closed-surface/model/ClosedSurfaceModel.js";
+import { ChoiceCheck } from "../src/common/model/ChoiceCheck.js";
+import { DeformModel } from "../src/deform/model/DeformModel.js";
+import { MysteryChargesModel } from "../src/mystery-charges/model/MysteryChargesModel.js";
+import { SurfacePatchModel } from "../src/surface-patch/model/SurfacePatchModel.js";
 import { describeDisposalLeaks } from "./helpers/memoryLeak.js";
 
-// seed:leak-cases:start
-describeDisposalLeaks([{ name: "TimeModel", create: () => new TimeModel(), idempotentDispose: true }]);
-// seed:leak-cases:end
+describeDisposalLeaks([
+  { name: "ChoiceCheck", create: () => new ChoiceCheck<string>("a") },
+  { name: "SurfacePatchModel", create: () => new SurfacePatchModel() },
+  { name: "ClosedSurfaceModel", create: () => new ClosedSurfaceModel() },
+  { name: "DeformModel", create: () => new DeformModel() },
+  { name: "MysteryChargesModel", create: () => new MysteryChargesModel() },
+]);

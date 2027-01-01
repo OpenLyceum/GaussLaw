@@ -54,43 +54,6 @@ const stringProperties = LocalizedString.getNestedStringProperties({
   es: stringsEs,
 });
 
-// seed:reference-string-types:start
-/**
- * Explicit shape of one screen's `a11y.<screenKey>` group, exposed by
- * {@link StringManager.getSimA11yStrings}. Keep this in sync with `strings_en.json` —
- * a locale key rename that is not mirrored here fails at the getter return (not silently).
- */
-export type SimScreenA11yStrings = {
-  readonly screenSummary: {
-    readonly playAreaStringProperty: ReadOnlyProperty<string>;
-    readonly controlAreaStringProperty: ReadOnlyProperty<string>;
-    readonly interactionHintStringProperty: ReadOnlyProperty<string>;
-  };
-  readonly currentDetailsStringProperty: ReadOnlyProperty<string>;
-  readonly controls: {
-    readonly exampleControlStringProperty: ReadOnlyProperty<string>;
-    readonly resetAllHelpStringProperty: ReadOnlyProperty<string>;
-  };
-  readonly responses: {
-    readonly resetAllStringProperty: ReadOnlyProperty<string>;
-  };
-};
-
-/** Explicit `a11y` tree exposed by {@link StringManager.getA11yStrings}: one group per screen. */
-export type SimA11yStrings = {
-  readonly sim: SimScreenA11yStrings;
-};
-
-/**
- * Explicit Preferences → Simulation labels from {@link StringManager.getPreferences}.
- * Same sync rule as {@link SimA11yStrings}.
- */
-export type SimPreferenceStrings = {
-  readonly titleStringProperty: ReadOnlyProperty<string>;
-  readonly exampleToggleStringProperty: ReadOnlyProperty<string>;
-};
-// seed:reference-string-types:end
-
 /**
  * StringManager is a singleton that provides typed access to all localized
  * strings. Use `StringManager.getInstance()` everywhere — never construct it
@@ -123,42 +86,78 @@ export class StringManager {
    * Each property updates automatically when the locale changes.
    */
   public getScreenNames(): {
-    readonly simStringProperty: ReadOnlyProperty<string>;
+    readonly surfacePatchStringProperty: ReadOnlyProperty<string>;
+    readonly closedSurfaceStringProperty: ReadOnlyProperty<string>;
+    readonly deformStringProperty: ReadOnlyProperty<string>;
+    readonly mysteryChargesStringProperty: ReadOnlyProperty<string>;
   } {
     return {
-      simStringProperty: stringProperties.screens.simStringProperty,
+      surfacePatchStringProperty: stringProperties.screens.surfacePatchStringProperty,
+      closedSurfaceStringProperty: stringProperties.screens.closedSurfaceStringProperty,
+      deformStringProperty: stringProperties.screens.deformStringProperty,
+      mysteryChargesStringProperty: stringProperties.screens.mysteryChargesStringProperty,
     };
   }
 
-  /**
-   * Accessibility (Interactive Description) StringProperties for every screen.
-   *
-   * Returns the whole reactive `a11y` tree, one group per screen key. Screens
-   * normally read their own group through {@link getSimA11yStrings}.
-   */
-  public getA11yStrings(): SimA11yStrings {
+  /** Labels shared by several screens. */
+  public getCommonStrings() {
+    return stringProperties.common;
+  }
+
+  /** Visible labels for the Surface Patch screen. */
+  public getSurfacePatchStrings() {
+    return stringProperties.surfacePatch;
+  }
+
+  /** Visible labels for the Closed Surface screen. */
+  public getClosedSurfaceStrings() {
+    return stringProperties.closedSurface;
+  }
+
+  /** Visible labels for the Deform screen. */
+  public getDeformStrings() {
+    return stringProperties.deform;
+  }
+
+  /** Visible labels for the Mystery Charges screen. */
+  public getMysteryChargesStrings() {
+    return stringProperties.mysteryCharges;
+  }
+
+  /** Accessibility strings for every screen, one group per screen key. */
+  public getA11yStrings() {
     return stringProperties.a11y;
   }
 
-  /**
-   * The Sim screen's `a11y.sim` group, used by the parallel DOM:
-   *   - `screenSummary.*` — play-area / control-area overview and an interaction
-   *     hint, read by `SimScreenSummaryContent`.
-   *   - `currentDetails` — a paragraph describing the simulation's current state.
-   *     In a real sim, derive a live version from model Properties (see
-   *     LunarLander's ScreenSummaryContent for the canonical pattern).
-   *
-   * Add `accessibleName` / `accessibleHelpText` strings for this screen's controls
-   * to the same group.
-   */
-  public getSimA11yStrings(): SimScreenA11yStrings {
-    return stringProperties.a11y.sim;
+  /** Accessibility strings shared by several screens. */
+  public getCommonA11yStrings() {
+    return stringProperties.a11y.common;
+  }
+
+  /** Accessibility strings for the Surface Patch screen. */
+  public getSurfacePatchA11yStrings() {
+    return stringProperties.a11y.surfacePatch;
+  }
+
+  /** Accessibility strings for the Closed Surface screen. */
+  public getClosedSurfaceA11yStrings() {
+    return stringProperties.a11y.closedSurface;
+  }
+
+  /** Accessibility strings for the Deform screen. */
+  public getDeformA11yStrings() {
+    return stringProperties.a11y.deform;
+  }
+
+  /** Accessibility strings for the Mystery Charges screen. */
+  public getMysteryChargesA11yStrings() {
+    return stringProperties.a11y.mysteryCharges;
   }
 
   /**
    * Simulation-specific preference labels shown in Preferences → Simulation.
    */
-  public getPreferences(): SimPreferenceStrings {
+  public getPreferences() {
     return stringProperties.preferences;
   }
 }

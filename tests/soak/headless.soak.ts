@@ -12,15 +12,19 @@
 
 import { StringProperty } from "scenerystack/axon";
 import { Tandem } from "scenerystack/tandem";
-// seed:soak-imports:start
-import SimColors from "../../src/SimColors.js";
-import { SimScreen } from "../../src/sim-screen/SimScreen.js";
-// seed:soak-imports:end
+import { ClosedSurfaceScreen } from "../../src/closed-surface/ClosedSurfaceScreen.js";
+import { DeformScreen } from "../../src/deform/DeformScreen.js";
+import GaussLawColors from "../../src/GaussLawColors.js";
+import { MysteryChargesScreen } from "../../src/mystery-charges/MysteryChargesScreen.js";
+import { SurfacePatchScreen } from "../../src/surface-patch/SurfacePatchScreen.js";
 import { describeHeadlessSoak } from "../helpers/headlessSoak.js";
 
 describeHeadlessSoak({
-  // seed:soak-screens:start
-  screens: () => [new SimScreen({ name: new StringProperty("Sim"), tandem: Tandem.OPT_OUT })],
-  tracked: () => ({ SimColors }),
-  // seed:soak-screens:end
+  screens: () => [
+    new SurfacePatchScreen({ name: new StringProperty("Surface Patch"), tandem: Tandem.OPT_OUT }),
+    new ClosedSurfaceScreen({ name: new StringProperty("Closed Surface"), tandem: Tandem.OPT_OUT }),
+    new DeformScreen({ name: new StringProperty("Deform"), tandem: Tandem.OPT_OUT }),
+    new MysteryChargesScreen({ name: new StringProperty("Mystery Charges"), tandem: Tandem.OPT_OUT }),
+  ],
+  tracked: () => ({ GaussLawColors }),
 });

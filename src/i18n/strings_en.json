@@ -1,27 +1,221 @@
 {
-  "title": "SceneryStack Template",
+  "title": "Gauss's Law",
   "screens": {
-    "sim": "Sim"
+    "surfacePatch": "Surface Patch",
+    "closedSurface": "Closed Surface",
+    "deform": "Deform",
+    "mysteryCharges": "Mystery Charges"
+  },
+  "common": {
+    "check": "Check",
+    "fluxPattern": "{{value}} N·m²/C",
+    "chargePattern": "{{value}} nC",
+    "metersPattern": "{{value}} m",
+    "hidden": "?",
+    "notDefined": "not defined",
+    "alwaysShowTotal": "Always show the total",
+    "chargeRule": "1 nC ÷ ε₀ = 113 N·m²/C"
+  },
+  "surfacePatch": {
+    "sideView": "Side view",
+    "alongField": "Seen along the field",
+    "normal": "normal",
+    "field": "E",
+    "fieldStrength": "Field strength",
+    "fieldPattern": "{{value}} N/C",
+    "side": "Side of patch",
+    "tilt": "Tilt",
+    "degreesPattern": "{{value}}°",
+    "showProjection": "Projected area",
+    "showCurve": "Cosine curve",
+    "areaPattern": "Area: {{value}} m²",
+    "projectedPattern": "Projected area: {{value}} m²",
+    "fluxReadoutPattern": "Flux: {{value}} N·m²/C",
+    "graphTitle": "Flux (N·m²/C)",
+    "tiltAxis": "Tilt (degrees)",
+    "record": "Record",
+    "clear": "Clear",
+    "goalHeading": "Tilt the patch to get:",
+    "goalHalf": "half the greatest flux",
+    "goalZero": "zero flux",
+    "goalMostNegative": "the most negative flux",
+    "correctHalf": "Yes. At 60° the field sees half the area. Flux follows cos θ, so half the flux is not at 45°.",
+    "correctZero": "Yes. The field runs along the patch, so nothing crosses it.",
+    "correctMostNegative": "Yes. The field crosses the whole patch against its normal.",
+    "incorrectPattern": "Not yet. At {{angle}}° the flux is {{percent}}% of the greatest flux."
+  },
+  "closedSurface": {
+    "viewTitle": "Cube seen from above",
+    "charge": "Charge",
+    "boxSize": "Edge of cube",
+    "showField": "Field at the walls",
+    "facesTitle": "Flux out of each face (N·m²/C)",
+    "in": "In",
+    "out": "Out",
+    "barScale": "Full bar: the charge divided by ε₀",
+    "left": "Left",
+    "right": "Right",
+    "front": "Front",
+    "back": "Back",
+    "bottom": "Bottom",
+    "top": "Top",
+    "total": "Total",
+    "question": "The total flux out of the cube is:",
+    "positive": "positive",
+    "negative": "negative",
+    "zero": "zero",
+    "correct": "Yes.",
+    "incorrect": "Not quite.",
+    "explainOutside": "The charge is outside. Every field line that enters the cube also leaves it, so the faces add up to zero.",
+    "explainInsidePattern": "The charge is inside. The faces add up to {{flux}} N·m²/C, its charge divided by ε₀, wherever it sits.",
+    "explainNoCharge": "With no charge there is no field, so there is no flux.",
+    "onWall": "The point charge is on a wall, where its flux is not defined. Move it inside or outside."
+  },
+  "deform": {
+    "viewTitle": "Surface seen from above",
+    "fluxOut": "Flux out",
+    "fluxIn": "Flux in",
+    "startShape": "Starting shape",
+    "tileSum": "Sum over the tiles",
+    "chargeInside": "Charge inside ÷ ε₀",
+    "difference": "Difference",
+    "meshHeading": "Flat tiles in the mesh",
+    "question": "Now the total flux is:",
+    "more": "greater than at the start",
+    "same": "the same as at the start",
+    "less": "less than at the start",
+    "newStart": "Start From Here",
+    "correct": "Yes.",
+    "incorrect": "Not quite.",
+    "explainSamePattern": "The net charge inside is still {{now}} nC, so the total is the same, whatever the shape.",
+    "explainChangePattern": "The net charge inside went from {{before}} nC to {{now}} nC, and the total follows it.",
+    "onSurfacePattern": "Charge {{names}} is on the surface, where its flux is not defined. Move it or reshape the surface."
+  },
+  "mysteryCharges": {
+    "case": "Case",
+    "meterHeading": "Flux meter",
+    "meterSphereA": "Measure Sphere A",
+    "meterSphereB": "Measure Sphere B",
+    "meterOuterSkin": "Measure Outer Skin",
+    "sphereA": "sphere A",
+    "sphereB": "sphere B",
+    "outerSkin": "the outer skin",
+    "noReading": "no reading yet",
+    "answerHeading": "Net charge in each region",
+    "onlyA": "In A only",
+    "both": "In both",
+    "onlyB": "In B only",
+    "noReadings": "Take at least one reading first.",
+    "mismatchPattern": "Your charges put {{answer}} nC inside {{surface}}, but its flux means {{reading}} nC.",
+    "ambiguousPattern": "Your charges fit every reading so far. So do {{onlyA}}, {{both}}, and {{onlyB}} nC. Which reading would tell them apart?",
+    "solved": "Solved: no other net charges fit. The actual charges are now shown. The readings could not tell you where they sit, which pairs cancel, or what lies outside."
   },
   "a11y": {
-    "sim": {
+    "common": {
+      "moveCharge": "Move a charge",
+      "chargeHelp": "Move with the arrow keys. Hold Shift for smaller steps.",
+      "alwaysShowTotalHelp": "Shows the total before you check a prediction.",
+      "resetAllHelp": "Returns this screen to its starting state.",
+      "resetAll": "Screen reset.",
+      "totalHidden": "The total is hidden until you check a prediction.",
+      "listSeparator": ", "
+    },
+    "surfacePatch": {
       "screenSummary": {
-        "playArea": "The play area shows the main simulation content.",
-        "controlArea": "The control area has a Reset All button that returns the simulation to its starting state.",
-        "interactionHint": "Explore the simulation by interacting with its controls."
+        "playArea": "The play area shows a square patch in a uniform electric field that points right, seen from the side and along the field, and a graph of flux against tilt.",
+        "controlArea": "The control area sets the field, the patch and its tilt, records measurements, and checks a tilt against a goal.",
+        "interactionHint": "Change the tilt and predict where the flux falls to half."
       },
-      "currentDetails": "The simulation is in its initial state.",
+      "currentDetailsPattern": "The field is {{field}} N/C. The patch has an area of {{area}} m² and is tilted {{tilt}}° from facing the field. The flux is {{flux}} N·m²/C. Recorded points: {{count}}.",
       "controls": {
-        "exampleControl": "Example control",
-        "resetAllHelp": "Returns the simulation to its starting state."
+        "fieldHelp": "Sets the strength of the uniform field.",
+        "sideHelp": "Sets the side of the square patch.",
+        "tiltHelp": "Sets the angle between the field and the patch's normal.",
+        "showProjectionHelp": "Shows the area of the patch as the field sees it.",
+        "showCurveHelp": "Draws the calculated flux at every tilt.",
+        "recordHelp": "Adds the present tilt and flux to the graph.",
+        "clearHelp": "Removes the recorded points.",
+        "goalHelp": "Choose a goal, set the tilt, then check.",
+        "checkHelp": "Compares the present tilt with the goal."
       },
       "responses": {
-        "resetAll": "Simulation reset to its initial state."
+        "recordedPattern": "Recorded {{flux}} N·m²/C at {{tilt}}°.",
+        "cleared": "Recorded points removed.",
+        "nothingToClear": "There are no recorded points."
+      }
+    },
+    "closedSurface": {
+      "screenSummary": {
+        "playArea": "The play area shows a cube from above, a movable charge, and bars for the flux out of each of the six faces.",
+        "controlArea": "The control area sets the charge and the cube, and checks a prediction about the total flux.",
+        "interactionHint": "Move the charge close to a wall, predict the total flux, then check."
+      },
+      "currentDetailsPattern": "A charge of {{charge}} nC is {{place}}, {{x}} m across and {{y}} m back from the center of a cube with {{size}} m edges. {{faces}} {{total}}",
+      "facesPattern": "Flux out of the faces, in N·m²/C: left {{left}}, right {{right}}, front {{front}}, back {{back}}, bottom {{bottom}}, top {{top}}.",
+      "totalPattern": "The total is {{flux}} N·m²/C.",
+      "inside": "inside the cube",
+      "outside": "outside the cube",
+      "onWall": "on a wall of the cube",
+      "controls": {
+        "chargeName": "Movable charge",
+        "chargeValueHelp": "Sets the size and sign of the charge.",
+        "boxSizeHelp": "Sets the edge of the cube.",
+        "showFieldHelp": "Draws the direction of the field along the four side walls.",
+        "questionHelp": "Predict the sign of the total, then check.",
+        "checkHelp": "Checks your prediction and shows the total."
+      },
+      "responses": {
+        "movedPattern": "Charge {{place}}."
+      }
+    },
+    "deform": {
+      "screenSummary": {
+        "playArea": "The play area shows a closed surface from above, covered in flat tiles, with eight handles around its middle and three movable charges.",
+        "controlArea": "The control area sets the number of tiles and checks a prediction about how the total flux has changed.",
+        "interactionHint": "Stretch the surface without crossing a charge. Does the total flux change?"
+      },
+      "currentDetailsPattern": "{{places}} The mesh has {{tiles}} tiles. {{total}}",
+      "placePattern": "Charge {{name}}, {{charge}} nC, is {{place}}.",
+      "inside": "inside the surface",
+      "outside": "outside the surface",
+      "onSurface": "on the surface",
+      "totalPattern": "The tiles add up to {{sum}} N·m²/C. The charge inside divided by ε₀ is {{exact}}.",
+      "controls": {
+        "chargeNamePattern": "Charge {{name}}, {{charge}} nC",
+        "handleNamePattern": "Surface handle at {{angle}}°",
+        "handleHelp": "Moves the surface toward or away from its center.",
+        "meshHelp": "More tiles follow the surface more closely.",
+        "tilesPattern": "{{count}} tiles",
+        "questionHelp": "Predict how the total compares with the starting shape, then check.",
+        "checkHelp": "Checks your prediction and shows the total.",
+        "newStartHelp": "Makes the present shape and charges the ones to compare with."
+      },
+      "responses": {
+        "started": "New starting shape saved."
+      }
+    },
+    "mysteryCharges": {
+      "screenSummary": {
+        "playArea": "The play area shows two overlapping spheres, A and B, that hide electric charges, and a flux meter for each sphere and for their outer skin.",
+        "controlArea": "The control area chooses a case and sets and checks the net charge in each region.",
+        "interactionHint": "Measure a sphere, then work out how much charge its flux implies."
+      },
+      "currentDetailsPattern": "Case {{case}}. Sphere A: {{sphereA}}. Sphere B: {{sphereB}}. Outer skin: {{outerSkin}}. {{charges}}",
+      "chargesHidden": "The charges are hidden.",
+      "chargesShownPattern": "The charges, in nC: in A only, {{onlyA}}; in both, {{both}}; in B only, {{onlyB}}; outside, {{outside}}.",
+      "controls": {
+        "caseHelp": "Each case hides different charges. A case number always gives the same ones.",
+        "meterHelp": "Reads the total flux out of this surface.",
+        "answerHelp": "Sets your answer for the net charge in this region.",
+        "checkHelp": "Compares your charges with the readings you have taken."
+      },
+      "responses": {
+        "readingPattern": "The flux out of {{surface}} is {{flux}} N·m²/C.",
+        "casePattern": "Case {{case}}. Readings cleared."
       }
     }
   },
   "preferences": {
-    "title": "Simulation",
-    "exampleToggle": "Example Toggle"
+    "title": "Simulation"
   }
 }

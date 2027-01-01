@@ -1,27 +1,221 @@
 {
-  "title": "Plantilla de Simulación",
+  "title": "Ley de Gauss",
   "screens": {
-    "sim": "Simulación"
+    "surfacePatch": "Trozo de superficie",
+    "closedSurface": "Superficie cerrada",
+    "deform": "Deformar",
+    "mysteryCharges": "Cargas misteriosas"
+  },
+  "common": {
+    "check": "Comprobar",
+    "fluxPattern": "{{value}} N·m²/C",
+    "chargePattern": "{{value}} nC",
+    "metersPattern": "{{value}} m",
+    "hidden": "?",
+    "notDefined": "no definido",
+    "alwaysShowTotal": "Mostrar siempre el total",
+    "chargeRule": "1 nC ÷ ε₀ = 113 N·m²/C"
+  },
+  "surfacePatch": {
+    "sideView": "Vista lateral",
+    "alongField": "Vista a lo largo del campo",
+    "normal": "normal",
+    "field": "E",
+    "fieldStrength": "Intensidad del campo",
+    "fieldPattern": "{{value}} N/C",
+    "side": "Lado del trozo",
+    "tilt": "Inclinación",
+    "degreesPattern": "{{value}}°",
+    "showProjection": "Área proyectada",
+    "showCurve": "Curva coseno",
+    "areaPattern": "Área: {{value}} m²",
+    "projectedPattern": "Área proyectada: {{value}} m²",
+    "fluxReadoutPattern": "Flujo: {{value}} N·m²/C",
+    "graphTitle": "Flujo (N·m²/C)",
+    "tiltAxis": "Inclinación (grados)",
+    "record": "Registrar",
+    "clear": "Borrar",
+    "goalHeading": "Inclina el trozo para obtener:",
+    "goalHalf": "la mitad del flujo máximo",
+    "goalZero": "flujo cero",
+    "goalMostNegative": "el flujo más negativo",
+    "correctHalf": "Sí. A 60° el campo ve la mitad del área. El flujo sigue cos θ, así que la mitad del flujo no está a 45°.",
+    "correctZero": "Sí. El campo corre a lo largo del trozo, así que nada lo cruza.",
+    "correctMostNegative": "Sí. El campo cruza todo el trozo en contra de su normal.",
+    "incorrectPattern": "Todavía no. A {{angle}}° el flujo es el {{percent}} % del flujo máximo."
+  },
+  "closedSurface": {
+    "viewTitle": "Cubo visto desde arriba",
+    "charge": "Carga",
+    "boxSize": "Arista del cubo",
+    "showField": "Campo en las paredes",
+    "facesTitle": "Flujo saliente por cada cara (N·m²/C)",
+    "in": "Entra",
+    "out": "Sale",
+    "barScale": "Barra completa: la carga dividida por ε₀",
+    "left": "Izquierda",
+    "right": "Derecha",
+    "front": "Delante",
+    "back": "Detrás",
+    "bottom": "Abajo",
+    "top": "Arriba",
+    "total": "Total",
+    "question": "El flujo total que sale del cubo es:",
+    "positive": "positivo",
+    "negative": "negativo",
+    "zero": "cero",
+    "correct": "Sí.",
+    "incorrect": "No exactamente.",
+    "explainOutside": "La carga está fuera. Cada línea de campo que entra en el cubo también sale, así que las caras suman cero.",
+    "explainInsidePattern": "La carga está dentro. Las caras suman {{flux}} N·m²/C, su carga dividida por ε₀, esté donde esté.",
+    "explainNoCharge": "Sin carga no hay campo, así que no hay flujo.",
+    "onWall": "La carga puntual está en una pared, donde su flujo no está definido. Muévela dentro o fuera."
+  },
+  "deform": {
+    "viewTitle": "Superficie vista desde arriba",
+    "fluxOut": "Flujo saliente",
+    "fluxIn": "Flujo entrante",
+    "startShape": "Forma inicial",
+    "tileSum": "Suma de las baldosas",
+    "chargeInside": "Carga interior ÷ ε₀",
+    "difference": "Diferencia",
+    "meshHeading": "Baldosas planas en la malla",
+    "question": "Ahora el flujo total es:",
+    "more": "mayor que al inicio",
+    "same": "igual que al inicio",
+    "less": "menor que al inicio",
+    "newStart": "Empezar desde aquí",
+    "correct": "Sí.",
+    "incorrect": "No exactamente.",
+    "explainSamePattern": "La carga neta interior sigue siendo {{now}} nC, así que el total es el mismo, sea cual sea la forma.",
+    "explainChangePattern": "La carga neta interior pasó de {{before}} nC a {{now}} nC, y el total la sigue.",
+    "onSurfacePattern": "La carga {{names}} está sobre la superficie, donde su flujo no está definido. Muévela o cambia la forma."
+  },
+  "mysteryCharges": {
+    "case": "Caso",
+    "meterHeading": "Medidor de flujo",
+    "meterSphereA": "Medir la esfera A",
+    "meterSphereB": "Medir la esfera B",
+    "meterOuterSkin": "Medir el contorno",
+    "sphereA": "la esfera A",
+    "sphereB": "la esfera B",
+    "outerSkin": "el contorno",
+    "noReading": "sin lectura",
+    "answerHeading": "Carga neta en cada región",
+    "onlyA": "Solo en A",
+    "both": "En ambas",
+    "onlyB": "Solo en B",
+    "noReadings": "Toma primero al menos una lectura.",
+    "mismatchPattern": "Tus cargas ponen {{answer}} nC dentro de {{surface}}, pero su flujo indica {{reading}} nC.",
+    "ambiguousPattern": "Tus cargas encajan con todas las lecturas. También encajan {{onlyA}}, {{both}} y {{onlyB}} nC. ¿Qué lectura las distinguiría?",
+    "solved": "Resuelto: ninguna otra carga neta encaja. Ahora se ven las cargas reales. Las lecturas no podían decir dónde están, qué pares se cancelan ni qué hay fuera."
   },
   "a11y": {
-    "sim": {
+    "common": {
+      "moveCharge": "Mover una carga",
+      "chargeHelp": "Mueve con las flechas. Mantén Mayús para pasos más pequeños.",
+      "alwaysShowTotalHelp": "Muestra el total antes de comprobar una predicción.",
+      "resetAllHelp": "Devuelve esta pantalla a su estado inicial.",
+      "resetAll": "Pantalla restablecida.",
+      "totalHidden": "El total está oculto hasta que compruebes una predicción.",
+      "listSeparator": ", "
+    },
+    "surfacePatch": {
       "screenSummary": {
-        "playArea": "El área de juego muestra el contenido principal de la simulación.",
-        "controlArea": "El área de control tiene un botón Restablecer todo que devuelve la simulación a su estado inicial.",
-        "interactionHint": "Explora la simulación interactuando con sus controles."
+        "playArea": "El área de juego muestra un trozo cuadrado en un campo eléctrico uniforme que apunta a la derecha, visto de lado y a lo largo del campo, y una gráfica del flujo según la inclinación.",
+        "controlArea": "El área de control ajusta el campo, el trozo y su inclinación, registra medidas y comprueba una inclinación con un objetivo.",
+        "interactionHint": "Cambia la inclinación y predice dónde el flujo baja a la mitad."
       },
-      "currentDetails": "La simulación está en su estado inicial.",
+      "currentDetailsPattern": "El campo es de {{field}} N/C. El trozo tiene un área de {{area}} m² y está inclinado {{tilt}}° respecto al campo. El flujo es {{flux}} N·m²/C. Puntos registrados: {{count}}.",
       "controls": {
-        "exampleControl": "Control de ejemplo",
-        "resetAllHelp": "Devuelve la simulación a su estado inicial."
+        "fieldHelp": "Ajusta la intensidad del campo uniforme.",
+        "sideHelp": "Ajusta el lado del trozo cuadrado.",
+        "tiltHelp": "Ajusta el ángulo entre el campo y la normal del trozo.",
+        "showProjectionHelp": "Muestra el área del trozo tal como la ve el campo.",
+        "showCurveHelp": "Dibuja el flujo calculado para cada inclinación.",
+        "recordHelp": "Añade la inclinación y el flujo actuales a la gráfica.",
+        "clearHelp": "Elimina los puntos registrados.",
+        "goalHelp": "Elige un objetivo, ajusta la inclinación y comprueba.",
+        "checkHelp": "Compara la inclinación actual con el objetivo."
       },
       "responses": {
-        "resetAll": "La simulación se ha restablecido a su estado inicial."
+        "recordedPattern": "Registrado {{flux}} N·m²/C a {{tilt}}°.",
+        "cleared": "Puntos registrados eliminados.",
+        "nothingToClear": "No hay puntos registrados."
+      }
+    },
+    "closedSurface": {
+      "screenSummary": {
+        "playArea": "El área de juego muestra un cubo visto desde arriba, una carga móvil y barras con el flujo saliente de cada una de las seis caras.",
+        "controlArea": "El área de control ajusta la carga y el cubo, y comprueba una predicción sobre el flujo total.",
+        "interactionHint": "Acerca la carga a una pared, predice el flujo total y comprueba."
+      },
+      "currentDetailsPattern": "Una carga de {{charge}} nC está {{place}}, a {{x}} m a lo ancho y {{y}} m hacia atrás del centro de un cubo con aristas de {{size}} m. {{faces}} {{total}}",
+      "facesPattern": "Flujo saliente de las caras, en N·m²/C: izquierda {{left}}, derecha {{right}}, delante {{front}}, detrás {{back}}, abajo {{bottom}}, arriba {{top}}.",
+      "totalPattern": "El total es {{flux}} N·m²/C.",
+      "inside": "dentro del cubo",
+      "outside": "fuera del cubo",
+      "onWall": "en una pared del cubo",
+      "controls": {
+        "chargeName": "Carga móvil",
+        "chargeValueHelp": "Ajusta el valor y el signo de la carga.",
+        "boxSizeHelp": "Ajusta la arista del cubo.",
+        "showFieldHelp": "Dibuja la dirección del campo en las cuatro paredes laterales.",
+        "questionHelp": "Predice el signo del total y comprueba.",
+        "checkHelp": "Comprueba tu predicción y muestra el total."
+      },
+      "responses": {
+        "movedPattern": "Carga {{place}}."
+      }
+    },
+    "deform": {
+      "screenSummary": {
+        "playArea": "El área de juego muestra una superficie cerrada vista desde arriba, cubierta de baldosas planas, con ocho tiradores alrededor y tres cargas móviles.",
+        "controlArea": "El área de control ajusta el número de baldosas y comprueba una predicción sobre el cambio del flujo total.",
+        "interactionHint": "Estira la superficie sin cruzar ninguna carga. ¿Cambia el flujo total?"
+      },
+      "currentDetailsPattern": "{{places}} La malla tiene {{tiles}} baldosas. {{total}}",
+      "placePattern": "La carga {{name}}, {{charge}} nC, está {{place}}.",
+      "inside": "dentro de la superficie",
+      "outside": "fuera de la superficie",
+      "onSurface": "sobre la superficie",
+      "totalPattern": "Las baldosas suman {{sum}} N·m²/C. La carga interior dividida por ε₀ es {{exact}}.",
+      "controls": {
+        "chargeNamePattern": "Carga {{name}}, {{charge}} nC",
+        "handleNamePattern": "Tirador de la superficie a {{angle}}°",
+        "handleHelp": "Acerca o aleja la superficie de su centro.",
+        "meshHelp": "Más baldosas siguen mejor la superficie.",
+        "tilesPattern": "{{count}} baldosas",
+        "questionHelp": "Predice cómo se compara el total con la forma inicial y comprueba.",
+        "checkHelp": "Comprueba tu predicción y muestra el total.",
+        "newStartHelp": "Toma la forma y las cargas actuales como referencia."
+      },
+      "responses": {
+        "started": "Nueva forma inicial guardada."
+      }
+    },
+    "mysteryCharges": {
+      "screenSummary": {
+        "playArea": "El área de juego muestra dos esferas superpuestas, A y B, que ocultan cargas eléctricas, y un medidor de flujo para cada esfera y para su contorno.",
+        "controlArea": "El área de control elige un caso y ajusta y comprueba la carga neta de cada región.",
+        "interactionHint": "Mide una esfera y calcula cuánta carga implica su flujo."
+      },
+      "currentDetailsPattern": "Caso {{case}}. Esfera A: {{sphereA}}. Esfera B: {{sphereB}}. Contorno: {{outerSkin}}. {{charges}}",
+      "chargesHidden": "Las cargas están ocultas.",
+      "chargesShownPattern": "Las cargas, en nC: solo en A, {{onlyA}}; en ambas, {{both}}; solo en B, {{onlyB}}; fuera, {{outside}}.",
+      "controls": {
+        "caseHelp": "Cada caso oculta cargas distintas. Un número de caso siempre da las mismas.",
+        "meterHelp": "Lee el flujo total que sale de esta superficie.",
+        "answerHelp": "Ajusta tu respuesta para la carga neta de esta región.",
+        "checkHelp": "Compara tus cargas con las lecturas que has tomado."
+      },
+      "responses": {
+        "readingPattern": "El flujo que sale de {{surface}} es {{flux}} N·m²/C.",
+        "casePattern": "Caso {{case}}. Lecturas borradas."
       }
     }
   },
   "preferences": {
-    "title": "Simulación",
-    "exampleToggle": "Ejemplo de alternancia"
+    "title": "Simulación"
   }
 }
